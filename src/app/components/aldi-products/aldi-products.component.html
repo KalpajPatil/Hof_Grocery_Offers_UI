@@ -1,0 +1,80 @@
+<div class="container">
+  <div class="header">
+    <button class="back-button" (click)="goBack()">← Back to Home</button>
+    <h1>Aldi Offers</h1>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading products...</p>
+  </div>
+  
+  <div *ngIf="error" class="error-container">
+    <div class="error-icon">⚠️</div>
+    <h2>{{error}}</h2>
+    <!-- <p class="error-message">{{ error }}</p> -->
+    <!-- <button class="retry-button" (click)="loadProducts()">Try Again</button> -->
+  </div>
+
+  <div *ngIf="!loading && !error">
+    <!-- Filters and Sorting -->
+    <div class="controls-container">
+      <div class="control-group">
+        <label for="sort">Sort by Price:</label>
+        <select id="sort" [(ngModel)]="sortOrder" (change)="onSortChange()" class="sort-select">
+          <option value="none">No Sorting</option>
+          <option value="asc">Price: Low to High</option>
+          <option value="desc">Price: High to Low</option>
+        </select>
+      </div>
+
+      <div class="control-group price-filter">
+        <label>Price Range: €{{ currentMinPrice.toFixed(2) }} - €{{ currentMaxPrice.toFixed(2) }}</label>
+        <div class="range-container">
+          <input 
+            type="range" 
+            [min]="minPrice" 
+            [max]="maxPrice" 
+            [(ngModel)]="currentMinPrice"
+            (input)="onPriceFilterChange()"
+            class="range-slider"
+            step="0.01">
+          <input 
+            type="range" 
+            [min]="minPrice" 
+            [max]="maxPrice" 
+            [(ngModel)]="currentMaxPrice"
+            (input)="onPriceFilterChange()"
+            class="range-slider"
+            step="0.01">
+        </div>
+        <div class="range-labels">
+          <span>€{{ minPrice.toFixed(2) }}</span>
+          <span>€{{ maxPrice.toFixed(2) }}</span>
+        </div>
+      </div>
+
+      <button class="reset-button" (click)="resetFilters()">Reset Filters</button>
+    </div>
+
+    <!-- Products Display -->
+    <div class="products-info">
+      <p>Showing {{ filteredProducts.length }} of {{ products.length }} products</p>
+    </div>
+
+    <div *ngIf="filteredProducts.length > 0" class="products-grid">
+      <div class="product-card" *ngFor="let product of filteredProducts">
+        <img *ngIf="product.image" [src]="product.image" [alt]="product.name" class="product-image">
+        <div class="product-info">
+          <h3>{{ product.name }}</h3>
+          <p class="price">€{{ product.price.toFixed(2) }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="filteredProducts.length === 0" class="no-products">
+      <p>No products found matching your criteria.</p>
+      <button class="reset-button" (click)="resetFilters()">Reset Filters</button>
+    </div>
+  </div>
+</div>
