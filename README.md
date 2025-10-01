@@ -12,48 +12,60 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-## Code scaffolding
+## Backend Services
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Clone the backend project from here - https://github.com/KalpajPatil/Hof_Grocery_Offers_Backend 
 
-```bash
-ng generate component component-name
-```
+To start backend services on your local system, run these commands from the project directory: 
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+-- mvn clean install
 
-```bash
-ng generate --help
-```
+-- java -jar .\target\webscraper-v-1.0.jar
 
-## Building
+## Web Scraping - Start the spiders/crawlers 
 
-To build the project run:
+Clone the scrapy project here - https://github.com/KalpajPatil/Hof_Grocery_Offers_Web_Scraper
 
-```bash
-ng build
-```
+To start the spiders, run these commands from the project directory:
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+-- scrapy crawl kaufland-spider (scrapes products off Kaufland's website)
 
-## Running unit tests
+-- scrapy crawl aldi-spider (scrapes products off Aldi's website)
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Features
 
-```bash
-ng test
-```
+✅ Daily automated scraping of Aldi and Kaufland websites
 
-## Running end-to-end tests
+✅ Clean, modern design with gradient backgrounds
 
-For end-to-end (e2e) testing, run:
+✅ Sort products by price (ascending/descending)
 
-```bash
-ng e2e
-```
+✅ Dual-range price filter with live preview
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+✅ Email subscription service (in progress)
 
-## Additional Resources
+✅ Daily notifications for new product (in progress)
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Working screenshots - 
+
+Home Page
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/cec93f63-2704-4688-8db3-97428b815e1a" />
+
+
+Aldi's Offers
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a08d4bcb-9b70-4e20-bf36-a279affaee2f" />
+
+
+Filters and Sorting
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/4891ec04-6f81-457c-8ae0-784657e5d062" />
+
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/01dc62f0-5172-4361-8cc1-a42c0cfc5952" />
+
+Kauflands's Offers
+
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/5d14613e-476b-4924-b61a-c6cf42af950e" />
